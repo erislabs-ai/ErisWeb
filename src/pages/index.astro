@@ -10,6 +10,7 @@ import { site, mission, philosophy, direction, standing, principles, collaborate
 import { areas, areaCards, areaLabel, questions, projectList, mail, pad } from '../data/lab.js';
 
 const feature = questions[0];
+const heroTitle = 'AI that understands people, not just prompts';
 
 // hero mosaic tiles: [art, seed, gridArea, parallax]
 const tiles = [
@@ -29,17 +30,19 @@ const tiles = [
 
   <main>
     <!-- hero -->
-    <section class="hero wrap">
-      <span class="label" data-rise>Independent AI research lab</span>
-      <h1 class="hero__title" data-rise>AI that understands people, not just prompts</h1>
-      <p class="hero__lede" data-rise>{mission}</p>
-      <div class="hero__cta" data-rise>
+    <section class="hero wrap" data-intro>
+      <span class="label hero__eyebrow">Independent AI research lab</span>
+      <h1 class="hero__title" aria-label={heroTitle}>
+        {heroTitle.split(' ').map((w, i) => (<><span class="hero__word" style={`--i:${i}`} aria-hidden="true">{w}</span>{' '}</>))}
+      </h1>
+      <p class="hero__lede">{mission}</p>
+      <div class="hero__cta">
         <a class="pill pill--ink pill--md" href="/questions">View open questions</a>
         <a class="textlink" href="#principles">Read our principles <span aria-hidden="true">›</span></a>
       </div>
-      <div class="mosaic" data-mosaic data-rise>
-        {tiles.map(([art, seed, area, k]) => (
-          <div class="tile" style={`grid-area:${area}`}><canvas data-art={art} data-seed={seed} data-par={k} aria-hidden="true"></canvas></div>
+      <div class="mosaic" data-mosaic>
+        {tiles.map(([art, seed, area, k], i) => (
+          <div class="tile" style={`grid-area:${area};--i:${i}`}><canvas data-art={art} data-seed={seed} data-par={k} aria-hidden="true"></canvas></div>
         ))}
       </div>
     </section>

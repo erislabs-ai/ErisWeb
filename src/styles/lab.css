@@ -340,6 +340,24 @@ canvas[data-art].is-painted { opacity: 1; }
 .motion [data-rise] { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity .9s var(--ease) var(--d, 0ms), transform 1s var(--ease) var(--d, 0ms); }
 .motion [data-rise].in { opacity: 1; transform: none; }
 
+/* hero intro: eyebrow, then the title word by word, then lede, buttons and mosaic */
+@media (prefers-reduced-motion: no-preference) {
+  .hero[data-intro] .hero__eyebrow,
+  .hero[data-intro] .hero__word,
+  .hero[data-intro] .hero__lede,
+  .hero[data-intro] .hero__cta { animation: introRise 1s var(--ease) both; }
+  .hero[data-intro] .hero__eyebrow { animation-name: introEyebrow; animation-delay: .1s; }
+  .hero[data-intro] .hero__word { display: inline-block; animation-duration: 1.1s; animation-delay: calc(.45s + var(--i) * 75ms); }
+  .hero[data-intro] .hero__lede { animation-delay: 1.15s; }
+  .hero[data-intro] .hero__cta { animation-delay: 1.35s; }
+  .hero[data-intro] .mosaic { animation: introMosaic 1.3s var(--ease) 1.5s both; }
+  .hero[data-intro] .tile { animation: introTile 1.2s var(--ease) both; animation-delay: calc(1.6s + var(--i) * 70ms); }
+}
+@keyframes introEyebrow { from { opacity: 0; letter-spacing: .25em; filter: blur(6px); } }
+@keyframes introRise { from { opacity: 0; transform: translate3d(0, .45em, 0); filter: blur(10px); } }
+@keyframes introMosaic { from { opacity: 0; transform: translate3d(0, 48px, 0); } }
+@keyframes introTile { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+
 /* responsive */
 @media (max-width: 1080px) {
   .nav__links { display: none; }
