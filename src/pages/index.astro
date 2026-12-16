@@ -41,8 +41,8 @@ const tiles = [
         <a class="textlink" href="#principles">Read our principles <span aria-hidden="true">›</span></a>
       </div>
       <div class="mosaic" data-mosaic>
-        {tiles.map(([art, seed, area, k], i) => (
-          <div class="tile" style={`grid-area:${area};--i:${i}`}><canvas data-art={art} data-seed={seed} data-par={k} aria-hidden="true"></canvas></div>
+        {tiles.map(([art, seed, area, k]) => (
+          <div class="tile" style={`grid-area:${area}`}><canvas data-art={art} data-seed={seed} data-par={k} aria-hidden="true"></canvas></div>
         ))}
       </div>
     </section>
