@@ -7,5 +7,6 @@ export default defineConfig({
   build: { inlineStylesheets: 'auto' },
   compressHTML: true,
   // The research page is now the homepage.
-  redirects: { '/research': '/' },
+  // Pages that no longer exist go to the homepage.
+  redirects: { '/research': '/', '/projects/nebula': '/', '/projects/horizon': '/' },
 });

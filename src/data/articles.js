@@ -167,22 +167,13 @@ export const projectDocs = {
       ['Status', ['Comet is research and development work. It is not a launched product.']],
     ],
   },
-  Nebula: {
-    slug: 'nebula',
+  'Next model': {
+    slug: 'next-model',
     areas: ['efficient', 'agents'],
     sections: [
-      ['What it is', ['Nebula is a local agentic model, with a focus on mathematical, coding and medical reasoning.']],
-      ['Research focus', ['Agentic behaviour that runs close to the person.', 'Careful reasoning in domains where mistakes matter.', 'Permission-based execution of consequential steps.']],
-      ['Status', ['Nebula is in research and development. We will share results only when we can stand behind them.']],
-    ],
-  },
-  Horizon: {
-    slug: 'horizon',
-    areas: ['efficient'],
-    sections: [
-      ['What it is', ['Horizon is a longer-term frontier initiative focused on mathematical intelligence.']],
-      ['Research focus', ['Mathematical reasoning as a foundation for reliable intelligence.', 'How frontier capability and local, personal intelligence should fit together.']],
-      ['Status', ['Horizon is early, long-term research. There is nothing to announce yet, and we won’t pretend otherwise.']],
+      ['What it is', ['Our next model is a new line of research: a mid‑range, reasoning‑first model designed for advanced mathematics and physics.']],
+      ['What we’re designing for', ['Deep, multi‑step reasoning in mathematics and physics.', 'Checking its own work, and saying so when it isn’t sure.', 'Agentic problem solving: planning, using tools and following a problem through to the end.', 'A mid‑range footprint, so serious reasoning doesn’t need the largest models.']],
+      ['Status', ['It is in early research. We’ll share its name, details and results when they are ready and verified.']],
     ],
   },
 };

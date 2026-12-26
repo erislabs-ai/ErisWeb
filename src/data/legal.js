@@ -50,7 +50,7 @@ export const legalDocs = [
       ['Our marks', [`“${site.name}”, “${L}” and the ${site.name} logo (a planet with its ring and a small moon) are trademarks of ${L}.`]],
       ['What’s fine', ['Referring to us by name in articles, research, talks and conversation.', `Linking to this website, or saying that something works with or is inspired by ${site.name}, as long as it’s accurate.`]],
       ['Please don’t', ['Suggest that we sponsor, endorse or partner with you unless we have agreed to that in writing.', 'Use our names or logo as part of your own product, company, app or domain name.', 'Modify, animate or recolour the logo, or combine it with other marks.', 'Use names or logos that are confusingly similar to ours.']],
-      ['Project names', ['Photon, Comet, Nebula and Horizon are names we use for lines of research. They describe work in progress, not released products.']],
+      ['Project names', ['Photon and Comet are names we use for lines of research, and our next model doesn’t have a public name yet. They describe work in progress, not released products.']],
       ['Other marks', ['Any other trademarks mentioned on this site belong to their respective owners.']],
       ['Asking for permission', [`For anything not covered here, email ${E} and we’ll get back to you.`]],
     ],

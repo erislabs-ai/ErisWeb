@@ -342,6 +342,7 @@ main { position: relative; z-index: 1; }
 .spec .mono { color: rgba(255, 255, 255, .5); }
 .spec b { font-weight: 400; font-size: clamp(44px, 4.6vw, 72px); line-height: 1; letter-spacing: -0.045em; }
 .spec small { color: rgba(255, 255, 255, .5); font-size: 13px; }
+.specs.projects { grid-template-columns: repeat(3, 1fr); }
 .project { padding-bottom: 8px; }
 .project b { font-size: clamp(36px, 3.4vw, 54px); }
 .project small { font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, .62); max-width: 30ch; }
@@ -524,7 +525,7 @@ body.no-webgl .stage { background: radial-gradient(circle at 70% 55%, #e9e6df 0 
 /* ── responsive ───────────────────────────────────────────── */
 @media (max-width: 1100px) {
   :root { --gr: 120px; }
-  .projects { grid-template-columns: 1fr 1fr; }
+  .specs.projects { grid-template-columns: 1fr 1fr; }
   .projects .spec:nth-child(3) { border-left: 0; padding-left: 0; }
   .model__grid { grid-template-columns: 1fr; }
   .principles__wrap { grid-template-columns: 1fr; }
@@ -554,7 +555,7 @@ body.no-webgl .stage { background: radial-gradient(circle at 70% 55%, #e9e6df 0 
   .selection__stat { display: none; }
   .specs { grid-template-columns: 1fr 1fr; }
   .spec:nth-child(3) { border-left: 0; padding-left: 0; }
-  .projects { grid-template-columns: 1fr; }
+  .specs.projects { grid-template-columns: 1fr; }
   .projects .spec + .spec { border-left: 0; padding-left: 0; border-top: 1px solid rgba(255, 255, 255, .12); }
   .spec { padding-bottom: 24px; }
   .bench { padding: 20px; }
