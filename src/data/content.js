@@ -127,8 +127,8 @@ export const projects = [
     ask: 'our next model',
     kind: 'Mid‑range reasoning model',
     body: 'A new reasoning‑first model in early research, being designed for advanced mathematics and physics. More when it’s ready.',
-    art: 'contour',
-    seed: 35,
+    art: 'orbit',
+    seed: 21,
   },
 ];
 
