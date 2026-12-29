@@ -1,5 +1,5 @@
 // Careers page: "Apply for this role" preselects the role; the form composes an email.
-const EMAIL = 'hello@erislabs.xyz';
+const EMAIL = 'mawais9171@gmail.com';
 const form = document.querySelector('[data-apply-form]');
 const status = document.querySelector('[data-apply-status]');
 

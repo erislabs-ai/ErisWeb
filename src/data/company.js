@@ -11,13 +11,13 @@ export const founder = {
     'Studying biology while building AI agents is why his research goes after problems close to home: floods that displaced millions in 2022, and hospitals running without the monitoring they need.',
     'He cares about the parts of software that make it real (auth, payments, CI/CD, legal pages, onboarding), because those are what turn a demo into a product.',
   ],
-  whyEris: 'His products already circle the questions Eris studies. Tracyn records what AI agents do and makes risky actions wait for a person. Codeply won’t call a task done until it has checked its own work. Eris takes those ideas (permission, accountability and trust) to AI that understands a person’s life.',
+  whyEris: 'His products already circle the questions Eris studies. Tracyn records what AI agents do and makes risky actions wait for a person. Yune checks its own code changes in a browser and lets you choose what needs your approval. Eris takes those ideas (permission, accountability and trust) to AI that understands a person’s life.',
   research: [
     { name: 'PULSE', line: 'Sepsis early warning for low‑resource hospitals', status: 'Stage 1: data collection and model training', href: 'https://awaissdev.vercel.app/#pulse' },
     { name: 'Flood GNN', line: 'A graph neural network for flood response in Pakistan, trained on the 2022 floods', status: 'In review for publication', href: 'https://awaissdev.vercel.app/#flood' },
   ],
   products: [
-    { name: 'Codeply', line: 'An autonomous coding agent that verifies its own work before it says it’s done', status: 'Live on Windows', href: 'https://codeply.app/' },
+    { name: 'Yune', line: 'A personal AI companion for email, planning and code', status: 'Live', href: 'https://codeply.app/' },
     { name: 'Tracyn', line: 'Audit trail and human approvals for AI agents', status: 'Live, free beta', href: 'https://tracyn.online/' },
     { name: 'Quillow', line: 'Studying, gamified: streaks, leagues and squads', status: 'Live', href: 'https://quillow.fun/' },
   ],

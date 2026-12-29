@@ -54,6 +54,6 @@ Rendering quality adapts to the device's frame rate, and `prefers-reduced-motion
 
 ## Before launch
 
-- Confirm `hello@erislabs.xyz` is a monitored address (it is used for every contact link).
+- Every contact link uses `site.email` in `src/data/content.js`. Change it there to update the whole site.
 - `site` in `astro.config.mjs` is set to `https://erislab.vercel.app`; change it if a custom domain is added.
 - The stylesheet is linked explicitly via `?url` in `src/layouts/Layout.astro`, because Astro 7.4 + Vite 8 bundled a bare CSS import without linking it.

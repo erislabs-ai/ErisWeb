@@ -9,7 +9,7 @@ export const site = {
   title: 'Eris: AI that understands your life',
   description:
     'Eris is an independent lab with three divisions: Eris Research works on AI that understands people, not just prompts. Eris Products turns ideas into software people can use. Eris Robotics studies why robots fail.',
-  email: 'hello@erislabs.xyz',
+  email: 'mawais9171@gmail.com',
 };
 
 export const mission =
