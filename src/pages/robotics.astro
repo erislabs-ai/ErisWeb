@@ -1,0 +1,56 @@
+---
+import ArrowUpRight from '../components/lab/ArrowUpRight.astro';
+import LabLayout from '../layouts/LabLayout.astro';
+import Glyph from '../components/Glyph.astro';
+import LabNav from '../components/lab/LabNav.astro';
+import LabFooter from '../components/lab/LabFooter.astro';
+import CtaPanel from '../components/lab/CtaPanel.astro';
+import { site, robotics } from '../data/content.js';
+import { mail, pad } from '../data/lab.js';
+const ask = mail(robotics.subject);
+const ext = { target: '_blank', rel: 'noopener' };
+---
+<LabLayout title={`Eris Robotics · ${site.name}`} description={robotics.lede}>
+  <Glyph />
+  <LabNav current="robotics" />
+  <main>
+    <section class="page-head wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Robotics</span></nav>
+      <h1 class="page-head__title page-head__title--long" data-rise>{robotics.title}</h1>
+      <p class="page-head__lede" data-rise>{robotics.lede}</p>
+      <div class="hero__cta" data-rise>
+        <a class="pill pill--ink pill--md" href={ask} {...ext}>Tell us about a failure <ArrowUpRight /></a>
+        <a class="textlink" href="#standing">Where we stand <span aria-hidden="true">›</span></a>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="article__media article__media--page" data-rise><canvas data-art="contour" data-seed="35" aria-hidden="true"></canvas></div>
+    </section>
+
+    <section class="rows-sec wrap" id="talk">
+      <h2 class="area__title" data-rise>Do you work on robots?</h2>
+      <p class="area__body" data-rise>We’d like to learn from you. Three questions, by email, and a short answer is plenty.</p>
+      <ul class="rows">
+        {robotics.asks.map(([t, b], i) => (
+          <li data-rise><span class="rows__num">{pad(i + 1)}</span><b>{t}</b><span class="muted">{b}</span></li>
+        ))}
+      </ul>
+      <a class="pill pill--soft pill--md" href={ask} {...ext} data-rise>{site.email}</a>
+    </section>
+
+    <section class="article article--text wrap" id="standing">
+      <div class="prose">
+        <h2>Where we stand</h2>
+        {robotics.standing.map(([t, b]) => <p><b>{t}</b> {b}</p>)}
+      </div>
+    </section>
+
+    <CtaPanel title="Help us find the right problem" body="If you build, run or repair robots, we’d like to hear what slows you down." secondaryLabel="Explore our research" secondaryHref="/research" />
+  </main>
+  <LabFooter />
+</LabLayout>
+
+<script>
+  import '../scripts/lab.js';
+</script>

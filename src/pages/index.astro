@@ -6,10 +6,9 @@ import LabNav from '../components/lab/LabNav.astro';
 import LabFooter from '../components/lab/LabFooter.astro';
 import CtaPanel from '../components/lab/CtaPanel.astro';
 import QuestionIndex from '../components/lab/QuestionIndex.astro';
-import { site, mission, philosophy, direction, standing, principles, collaborate, faq } from '../data/content.js';
-import { areas, areaCards, areaLabel, questions, projectList, mail, pad } from '../data/lab.js';
+import { site, mission, divisions, products, robotics, principles, collaborate, faq } from '../data/content.js';
+import { questions, projectList, mail, pad } from '../data/lab.js';
 
-const feature = questions[0];
 const heroTitle = 'AI that understands people, not just prompts';
 
 // hero mosaic tiles: [art, seed, gridArea, parallax]
@@ -31,13 +30,13 @@ const tiles = [
   <main>
     <!-- hero -->
     <section class="hero wrap" data-intro>
-      <span class="label hero__eyebrow">Independent AI research lab</span>
+      <span class="label hero__eyebrow">Research, products and robotics</span>
       <h1 class="hero__title" aria-label={heroTitle}>
         {heroTitle.split(' ').map((w, i) => (<><span class="hero__word" style={`--i:${i}`} aria-hidden="true">{w}</span>{' '}</>))}
       </h1>
       <p class="hero__lede">{mission}</p>
       <div class="hero__cta">
-        <a class="pill pill--ink pill--md" href="/questions">View open questions</a>
+        <a class="pill pill--ink pill--md" href="#divisions">See what we do</a>
         <a class="textlink" href="#principles">Read our principles <span aria-hidden="true">›</span></a>
       </div>
       <div class="mosaic" data-mosaic>
@@ -47,51 +46,29 @@ const tiles = [
       </div>
     </section>
 
-    <!-- focus statement -->
-    <section class="focus wrap" id="focus">
-      <span class="label" data-rise>Focus areas</span>
-      <p class="focus__text" data-rise>{philosophy} We study this through five areas of research.</p>
-      <div class="chips" data-rise>
-        {areas.map(a => <a class="pill pill--soft" href={`#area-${a.key}`}>{a.tag}</a>)}
+    <!-- the three divisions -->
+    <section class="area wrap" id="divisions">
+      <h2 class="area__title" data-rise>One lab, three divisions</h2>
+      <p class="area__body" data-rise>Research explores the ideas. Products puts them in people’s hands. Robotics takes us into the physical world.</p>
+      <div class="cards">
+        {divisions.map(d => (
+          <a class="card" href={d.href} data-rise>
+            <div class="card__media card__media--wide">
+              <canvas data-art={d.art} data-seed={d.seed} aria-hidden="true"></canvas>
+              <span class="card__overlay">{d.name}</span>
+            </div>
+            <h3 class="card__title">{d.body}</h3>
+            <p class="card__meta"><b>{d.full}</b><span>{d.meta}</span></p>
+          </a>
+        ))}
       </div>
     </section>
 
-    <!-- one section per area, three cards each -->
-    {areas.map(a => (
-      <section class="area wrap" id={`area-${a.key}`}>
-        <h2 class="area__title" data-rise>{a.tag}</h2>
-        <p class="area__body" data-rise>{a.body}</p>
-        <a class="textlink area__link" href={a.href} data-rise>Explore this area <span aria-hidden="true">›</span></a>
-        <div class="cards">
-          {areaCards(a.key).map(c => (
-            <a class="card" href={c.href} data-rise>
-              <div class="card__media"><canvas data-art={c.art} data-seed={c.seed} aria-hidden="true"></canvas></div>
-              <h3 class="card__title">{c.title}</h3>
-              <p class="card__meta"><b>{a.label}</b><span>{c.meta}</span></p>
-            </a>
-          ))}
-        </div>
-      </section>
-    ))}
-
-    <!-- featured question, article layout -->
-    <section class="article wrap">
-      <nav class="crumbs" aria-label="Featured"><a href="/questions">Open questions</a><span>/</span><a href={feature.area.href}>{feature.area.tag}</a></nav>
-      <h2 class="article__title" data-rise>{feature.title}</h2>
-      <a class="pill pill--ink pill--md" href={feature.href} data-rise>Read the question</a>
-      <a class="article__media" href={feature.href} data-rise aria-label={feature.title}>
-        <canvas data-art={feature.art} data-seed={feature.seed} aria-hidden="true"></canvas>
-      </a>
-      <div class="prose" data-rise>
-        <p>{feature.summary} {feature.sections[0][1][0]}</p>
-        <p><a class="textlink" href={feature.href}>Continue reading <span aria-hidden="true">›</span></a></p>
-      </div>
-    </section>
-
-    <!-- projects -->
-    <section class="area wrap" id="projects">
-      <h2 class="area__title" data-rise>Projects</h2>
+    <!-- research -->
+    <section class="area wrap" id="research">
+      <h2 class="area__title" data-rise>Eris Research</h2>
       <p class="area__body" data-rise>Research and development work across context, routing and advanced reasoning. None of these are launched products.</p>
+      <a class="textlink area__link" href="/research" data-rise>Explore our research <span aria-hidden="true">›</span></a>
       <div class="cards">
         {projectList.map(p => (
           <a class="card" href={p.href} data-rise>
@@ -106,6 +83,36 @@ const tiles = [
       </div>
     </section>
 
+    <!-- products -->
+    <section class="area wrap" id="products">
+      <h2 class="area__title" data-rise>Eris Products</h2>
+      <p class="area__body" data-rise>Software from Eris that you can use yourself.</p>
+      <a class="textlink area__link" href="/products" data-rise>See our products <span aria-hidden="true">›</span></a>
+      <div class="cards cards--2">
+        {products.map(p => (
+          <a class="card" href={`/products#${p.slug}`} data-rise>
+            <div class="card__media card__media--wide">
+              <canvas data-art={p.art} data-seed={p.seed} aria-hidden="true"></canvas>
+              <span class="card__overlay">{p.name}</span>
+            </div>
+            <h3 class="card__title">{p.body}</h3>
+            <p class="card__meta"><b>{p.name}</b><span>{p.kind}</span></p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- robotics -->
+    <section class="article wrap" id="robotics">
+      <span class="label" data-rise>Eris Robotics</span>
+      <h2 class="article__title" data-rise>{robotics.title}</h2>
+      <a class="pill pill--ink pill--md" href="/robotics" data-rise>About Eris Robotics</a>
+      <a class="article__media" href="/robotics" data-rise aria-label="About Eris Robotics">
+        <canvas data-art="contour" data-seed="35" aria-hidden="true"></canvas>
+      </a>
+      <div class="prose" data-rise><p>{robotics.lede}</p></div>
+    </section>
+
     <!-- latest open questions -->
     <section class="index wrap" id="index">
       <div class="index__head">
@@ -113,19 +120,6 @@ const tiles = [
         <a class="pill pill--soft pill--md" href="/questions">View all {questions.length}</a>
       </div>
       <QuestionIndex controls={false} limit={5} />
-    </section>
-
-    <!-- direction + limitations, article prose -->
-    <section class="article article--text wrap" id="direction">
-      <div class="prose">
-        <h2>Technical direction</h2>
-        <p>The work above breaks down into a set of concrete research directions:</p>
-        <ol class="prose__list">
-          {direction.map(d => <li>{d}</li>)}
-        </ol>
-        <h2>Where we stand</h2>
-        {standing.map(([t, b]) => <p><b>{t}</b> {b}</p>)}
-      </div>
     </section>
 
     <!-- principles, row list -->

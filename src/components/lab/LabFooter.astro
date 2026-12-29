@@ -1,6 +1,6 @@
 ---
 import ArrowUpRight from './ArrowUpRight.astro';
-import { site, philosophy } from '../../data/content.js';
+import { site, philosophy, products } from '../../data/content.js';
 import { areas, projectList } from '../../data/lab.js';
 const year = new Date().getFullYear();
 ---
@@ -18,23 +18,27 @@ const year = new Date().getFullYear();
       <nav class="foot__cols" aria-label="Footer">
         <div>
           <h4>Research</h4>
+          <a href="/research">Overview</a>
+          {projectList.map(p => <a href={p.href}>{p.name}</a>)}
           <a href="/questions">Open questions</a>
-          <a href="/#focus">Focus areas</a>
-          <a href="/#direction">Technical direction</a>
-          <a href="/#principles">Principles</a>
+          <a href="/research#direction">Technical direction</a>
         </div>
         <div>
           <h4>Focus areas</h4>
           {areas.map(a => <a href={a.href}>{a.tag}</a>)}
         </div>
         <div>
-          <h4>Projects</h4>
-          {projectList.map(p => <a href={p.href}>{p.name}</a>)}
+          <h4>Products</h4>
+          {products.map(p => <a href={`/products#${p.slug}`}>{p.name}</a>)}
+          <h4 class="foot__sub">Robotics</h4>
+          <a href="/robotics">Overview</a>
+          <a href="/robotics#talk">Talk to us</a>
         </div>
         <div>
           <h4>Company</h4>
           <a href="/founder">Founder</a>
           <a href="/careers">Careers</a>
+          <a href="/#principles">Principles</a>
           <a href="/#collaborate">Collaborate</a>
           <a href="/#faq">FAQ</a>
           <a href={`mailto:${site.email}`} target="_blank" rel="noopener">Contact</a>

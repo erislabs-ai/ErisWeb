@@ -1,0 +1,106 @@
+---
+import LabLayout from '../layouts/LabLayout.astro';
+import Glyph from '../components/Glyph.astro';
+import LabNav from '../components/lab/LabNav.astro';
+import LabFooter from '../components/lab/LabFooter.astro';
+import CtaPanel from '../components/lab/CtaPanel.astro';
+import { site, mission, philosophy, direction, standing } from '../data/content.js';
+import { areas, areaCards, questions, projectList } from '../data/lab.js';
+
+const feature = questions[0];
+---
+<LabLayout title={`Eris Research · ${site.name}`} description="Eris Research works on AI that understands people, not just prompts: Photon, Comet, our next model and the open questions behind them.">
+  <Glyph />
+  <LabNav current="research" />
+
+  <main>
+    <section class="page-head wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Research</span></nav>
+      <h1 class="page-head__title" data-rise>Eris Research</h1>
+      <p class="page-head__lede" data-rise>{mission}</p>
+      <div class="hero__cta" data-rise>
+        <a class="pill pill--ink pill--md" href="#projects">See our models</a>
+        <a class="textlink" href="/questions">Open questions <span aria-hidden="true">›</span></a>
+      </div>
+    </section>
+
+    <!-- models and systems -->
+    <section class="area wrap" id="projects">
+      <h2 class="area__title" data-rise>What we’re working on</h2>
+      <p class="area__body" data-rise>Research and development work across context, routing and advanced reasoning. None of these are launched products.</p>
+      <div class="cards">
+        {projectList.map(p => (
+          <a class="card" href={p.href} data-rise>
+            <div class="card__media card__media--wide">
+              <canvas data-art={p.art} data-seed={p.seed} aria-hidden="true"></canvas>
+              <span class="card__overlay">{p.name}</span>
+            </div>
+            <h3 class="card__title">{p.body}</h3>
+            <p class="card__meta"><b>{p.name}</b><span>{p.kind}</span></p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- focus statement -->
+    <section class="focus wrap" id="focus">
+      <span class="label" data-rise>Focus areas</span>
+      <p class="focus__text" data-rise>{philosophy} We study this through five areas of research.</p>
+      <div class="chips" data-rise>
+        {areas.map(a => <a class="pill pill--soft" href={`#area-${a.key}`}>{a.tag}</a>)}
+      </div>
+    </section>
+
+    <!-- one section per area, three cards each -->
+    {areas.map(a => (
+      <section class="area wrap" id={`area-${a.key}`}>
+        <h2 class="area__title" data-rise>{a.tag}</h2>
+        <p class="area__body" data-rise>{a.body}</p>
+        <a class="textlink area__link" href={a.href} data-rise>Explore this area <span aria-hidden="true">›</span></a>
+        <div class="cards">
+          {areaCards(a.key).map(c => (
+            <a class="card" href={c.href} data-rise>
+              <div class="card__media"><canvas data-art={c.art} data-seed={c.seed} aria-hidden="true"></canvas></div>
+              <h3 class="card__title">{c.title}</h3>
+              <p class="card__meta"><b>{a.label}</b><span>{c.meta}</span></p>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <!-- featured question, article layout -->
+    <section class="article wrap">
+      <nav class="crumbs" aria-label="Featured"><a href="/questions">Open questions</a><span>/</span><a href={feature.area.href}>{feature.area.tag}</a></nav>
+      <h2 class="article__title" data-rise>{feature.title}</h2>
+      <a class="pill pill--ink pill--md" href={feature.href} data-rise>Read the question</a>
+      <a class="article__media" href={feature.href} data-rise aria-label={feature.title}>
+        <canvas data-art={feature.art} data-seed={feature.seed} aria-hidden="true"></canvas>
+      </a>
+      <div class="prose" data-rise>
+        <p>{feature.summary} {feature.sections[0][1][0]}</p>
+        <p><a class="textlink" href={feature.href}>Continue reading <span aria-hidden="true">›</span></a></p>
+      </div>
+    </section>
+
+    <!-- direction + limitations, article prose -->
+    <section class="article article--text wrap" id="direction">
+      <div class="prose">
+        <h2>Technical direction</h2>
+        <p>The work above breaks down into a set of concrete research directions:</p>
+        <ol class="prose__list">
+          {direction.map(d => <li>{d}</li>)}
+        </ol>
+        <h2>Where we stand</h2>
+        {standing.map(([t, b]) => <p><b>{t}</b> {b}</p>)}
+      </div>
+    </section>
+
+    <CtaPanel />
+  </main>
+  <LabFooter />
+</LabLayout>
+
+<script>
+  import '../scripts/lab.js';
+</script>

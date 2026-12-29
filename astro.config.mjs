@@ -6,7 +6,6 @@ export default defineConfig({
   site: 'https://erislab.vercel.app',
   build: { inlineStylesheets: 'auto' },
   compressHTML: true,
-  // The research page is now the homepage.
   // Pages that no longer exist go to the homepage.
-  redirects: { '/research': '/', '/projects/nebula': '/', '/projects/horizon': '/' },
+  redirects: { '/projects/nebula': '/research', '/projects/horizon': '/research' },
 });

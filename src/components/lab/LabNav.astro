@@ -4,8 +4,9 @@ import { site } from '../../data/content.js';
 interface Props { current?: string }
 const { current = '' } = Astro.props;
 const links = [
-  ['research', 'Research', '/#focus'],
-  ['projects', 'Projects', '/#projects'],
+  ['research', 'Research', '/research'],
+  ['products', 'Products', '/products'],
+  ['robotics', 'Robotics', '/robotics'],
   ['questions', 'Open questions', '/questions'],
   ['careers', 'Careers', '/careers'],
 ];

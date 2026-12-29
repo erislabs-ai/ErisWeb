@@ -8,7 +8,7 @@ export const site = {
   legalName: 'Eris Labs',
   title: 'Eris: AI that understands your life',
   description:
-    'Eris is an independent AI research lab researching a future where AI understands people, not just prompts, through work on privacy‑first AI, personal context, memory, intelligent agents and efficient models.',
+    'Eris is an independent lab with three divisions: Eris Research works on AI that understands people, not just prompts. Eris Products turns ideas into software people can use. Eris Robotics studies why robots fail.',
   email: 'hello@erislabs.xyz',
 };
 
@@ -106,6 +106,65 @@ export const work = [
     ],
   },
 ];
+
+// The three parts of Eris. Each has its own page.
+export const divisions = [
+  { key: 'research', name: 'Research', full: 'Eris Research', href: '/research', body: 'AI models and the open questions behind them: memory, context, routing and reasoning.', meta: 'Photon, Comet and our next model', art: 'orb', seed: 31 },
+  { key: 'products', name: 'Products', full: 'Eris Products', href: '/products', body: 'Software you can use, from a personal AI companion to a terminal for coding agents.', meta: 'Yune and YMUX', art: 'halftone', seed: 8 },
+  { key: 'robotics', name: 'Robotics', full: 'Eris Robotics', href: '/robotics', body: 'Our newest area. We’re studying why robot failures take so long to explain.', meta: 'Early research', art: 'contour', seed: 35 },
+];
+
+// Descriptions follow each product's own public site. Check there before changing a claim.
+export const products = [
+  {
+    slug: 'yune',
+    name: 'Yune',
+    kind: 'Personal AI companion',
+    body: 'An AI companion for email, planning and code. It remembers what you like, notices what’s coming up and helps get it done.',
+    points: [
+      ['Plans your day', 'Checks traffic and weather against your calendar and adjusts your plans.'],
+      ['Handles your inbox', 'Sorts mail and drafts replies. You decide what to send.'],
+      ['Remembers your preferences', 'You can review or change what it knows at any time.'],
+      ['Asks first', 'You choose what Yune can change and when it needs your approval.'],
+    ],
+    art: 'planet',
+    seed: 44,
+    href: 'https://codeply.app/',
+    cta: 'Visit Yune',
+  },
+  {
+    slug: 'ymux',
+    name: 'YMUX',
+    kind: 'Terminal for AI coding agents',
+    body: 'Run Claude Code, Codex, Gemini CLI or any other command side by side, and see at a glance which one needs you.',
+    points: [
+      ['One window, every agent', 'Each agent gets its own pane, marked as working, done or waiting on you.'],
+      ['Agents work together', 'They can start each other, send messages and share a task.'],
+      ['Cost you can see', 'Measures prompt caching and API‑equivalent cost for each pane.'],
+      ['Free and open source', 'MIT licensed, for Windows, macOS and Linux.'],
+    ],
+    art: 'flow',
+    seed: 9,
+    href: 'https://ymux.site/',
+    cta: 'Visit YMUX',
+  },
+];
+
+export const robotics = {
+  title: 'Why do robots fail, and why is it so hard to find out?',
+  lede: 'When a robot stops working, the cause can sit in a sensor, a cable, the firmware, the power system or the software on top. We’re studying how teams find it, and what slows them down.',
+  asks: [
+    ['The failure', 'What was the last failure that took far too long to explain?'],
+    ['The cause', 'How long did it take, and what did it turn out to be?'],
+    ['The tools', 'What did you use to find it, and what was missing?'],
+  ],
+  standing: [
+    ['This is early research.', 'We don’t have a robotics product, and there is nothing to buy.'],
+    ['We’re asking before we build.', 'What robotics teams tell us will decide what we make, or whether we make anything.'],
+    ['We’re not building a robot.', 'We’re interested in the parts and tools that robotics teams depend on.'],
+  ],
+  subject: 'A robot failure that took too long to explain',
+};
 
 export const projects = [
   {
@@ -220,7 +279,7 @@ export const collaborate = [
 ];
 
 export const faq = [
-  ['Is Eris a product I can use today?', 'Eris is a research lab. The projects on this site are research and development work, not launched commercial products. We’ll say so clearly when that changes.'],
+  ['Is Eris a product I can use today?', 'Eris is the lab. Its products, Yune and YMUX, have their own sites and you can find both on our Products page. Photon, Comet and our next model are research and development work, not launched products.'],
   ['Does everything run on‑device?', 'Not today. Local‑first processing is a design principle and an active research direction. We process locally where it’s practical, and we’re studying how local intelligence and frontier models should work together.'],
   ['What does “proactive” mean here?', 'Noticing what someone is likely to need, like a document before a meeting or a reminder before a deadline, and preparing it. In our research, anything consequential requires the person’s permission first.'],
   ['How do you report progress?', 'As research. We describe ongoing work as exploration or development, share results only when we can stand behind them, and label illustrative visuals as illustrative.'],

@@ -31,7 +31,7 @@ export const legalDocs = [
     summary: `The terms that apply when you use the ${site.name} website.`,
     sections: [
       ['Agreement', [`These terms apply to your use of this website, which is operated by ${L}. By using the site, you agree to them. If you don’t agree, please don’t use the site.`]],
-      ['What this website is', [`The site describes the research of ${L}. Projects, open questions and directions described here are research and development work. They are not offers of products or services, and nothing on the site is a promise that any project will be released.`]],
+      ['What this website is', [`The site describes the research, products and robotics work of ${L}. Research projects, open questions and directions described here are research and development work. They are not offers of products or services, and nothing on the site is a promise that any project will be released. Products we link to have their own sites and their own terms.`]],
       ['Our content', [`Unless stated otherwise, the text, design, logo and generated visuals on this site belong to ${L}. You may link to the site and quote short excerpts with attribution to ${site.name}. Please ask before reusing anything else. The photograph of the Golden Gate Bridge is in the public domain.`]],
       ['Acceptable use', ['Please don’t interfere with the site, attempt to access it in ways it isn’t designed for, or use it for anything unlawful.']],
       ['No warranties', ['The site and its content are provided “as is”. Research descriptions are our current thinking and may change. We do our best to keep the site accurate and available, but we don’t guarantee that it is complete, current or error‑free.']],
