@@ -5,6 +5,7 @@ import Glyph from '../components/Glyph.astro';
 import LabNav from '../components/lab/LabNav.astro';
 import LabFooter from '../components/lab/LabFooter.astro';
 import CtaPanel from '../components/lab/CtaPanel.astro';
+import ProductShot from '../components/lab/ProductShot.astro';
 import QuestionIndex from '../components/lab/QuestionIndex.astro';
 import { site, mission, divisions, products, robotics, principles, collaborate, faq } from '../data/content.js';
 import { questions, projectList, mail, pad } from '../data/lab.js';
@@ -91,10 +92,7 @@ const tiles = [
       <div class="cards cards--2">
         {products.map(p => (
           <a class="card" href={`/products#${p.slug}`} data-rise>
-            <div class="card__media card__media--wide">
-              <canvas data-art={p.art} data-seed={p.seed} aria-hidden="true"></canvas>
-              <span class="card__overlay">{p.name}</span>
-            </div>
+            <div class="card__media card__media--shot"><ProductShot image={p.image} sizes="(max-width: 860px) 94vw, 590px" /></div>
             <h3 class="card__title">{p.body}</h3>
             <p class="card__meta"><b>{p.name}</b><span>{p.kind}</span></p>
           </a>
